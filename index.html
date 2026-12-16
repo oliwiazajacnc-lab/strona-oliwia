@@ -91,6 +91,28 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem);max-width:18ch}
 .arrow{flex:none;width:42px;height:42px;border:1px solid var(--line2);border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:background .25s,color .25s,transform .25s}
 .card:hover .arrow{background:var(--coral);color:#190A04;border-color:var(--coral);transform:rotate(45deg)}
 
+/* cennik */
+.plans{display:grid;gap:18px;margin-top:44px}
+@media(min-width:900px){.plans{grid-template-columns:repeat(3,1fr);gap:22px}}
+.plan{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--ink2);display:flex;flex-direction:column}
+.plan.hl{border-color:var(--coral);background:linear-gradient(180deg,#1C110B 0%,#121214 100%)}
+.badge{align-self:flex-start;font-size:.8rem;font-weight:600;color:#1A0C05;background:var(--peach);border-radius:99px;padding:5px 12px;margin-bottom:14px}
+.plan h3{font-size:1.2rem}
+.plan .price{font-size:clamp(2rem,4vw,2.5rem);font-weight:700;letter-spacing:-.03em;margin:16px 0 4px;color:var(--text)}
+.plan .price span{font-size:.95rem;font-weight:500;color:var(--mute);letter-spacing:0}
+.plan>p{color:var(--mute);margin:10px 0 0;font-size:.97rem}
+.plan ul{list-style:none;padding:0;margin:18px 0 0;color:var(--mute);font-size:.95rem}
+.plan li{padding-left:22px;position:relative;margin-bottom:9px}
+.plan li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.cenauwaga{margin-top:28px;color:var(--mute);font-size:.95rem;max-width:62ch}
+
+/* obietnice */
+.promises{display:grid;gap:26px}
+@media(min-width:760px){.promises{grid-template-columns:1fr 1fr;gap:34px 44px}}
+.promise{border-top:1px solid var(--line);padding-top:16px}
+.promise h3{font-size:1.15rem;margin-bottom:9px}
+.promise p{color:var(--mute);margin:0;font-size:.97rem}
+
 /* FAQ */
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -158,6 +180,7 @@ footer a:hover{color:var(--text)}
     <a class="logo" href="#top">Oliwia Zając</a>
     <nav>
       <a href="#uslugi">Usługi</a>
+      <a href="#cennik">Cennik</a>
       <a href="#pytania">Pytania</a>
       <a href="#rozmowa">Kontakt</a>
     </nav>
@@ -202,6 +225,65 @@ footer a:hover{color:var(--text)}
     </div>
   </section>
 
+  <section id="cennik">
+    <div class="wrap">
+      <span class="eyebrow rv">Cennik</span>
+      <h2 class="rv">Wiesz, ile zapłacisz, zanim zaczniemy.</h2>
+      <p class="sub rv">Dokładną cenę podaję na rozmowie, kiedy już wiem, czego potrzebujesz. Poniżej punkt wyjścia.</p>
+      <div class="plans">
+        <article class="plan rv">
+          <h3>Strona wizytówka</h3>
+          <p class="price">od 1200 zł</p>
+          <p>Jedna strona ze wszystkim, czego potrzebuje mała firma, żeby klienci zaczęli dzwonić.</p>
+          <ul>
+            <li>Makieta przed zakupem za 0 zł</li>
+            <li>Czytelna na telefonie</li>
+            <li>Formularz kontaktowy</li>
+            <li>Podstawowe ustawienia pod Google</li>
+          </ul>
+        </article>
+        <article class="plan hl rv">
+          <span class="badge">Oferta startowa</span>
+          <h3>Pierwsi klienci</h3>
+          <p class="price">600 zł</p>
+          <p>Dopiero buduję portfolio, więc pierwsze strony robię taniej. W zamian proszę o zgodę na pokazanie efektu u siebie. Szczegóły ustalamy na rozmowie.</p>
+          <ul>
+            <li>Ten sam zakres co obok</li>
+            <li>Oferta ograniczona</li>
+          </ul>
+        </article>
+        <article class="plan rv">
+          <h3>Opieka nad stroną</h3>
+          <p class="price">79 zł <span>/ miesiąc</span></p>
+          <p>Dla tych, którzy nie chcą sami pilnować strony. Całkowicie opcjonalne.</p>
+          <ul>
+            <li>Drobne zmiany tekstów i zdjęć</li>
+            <li>Czuwam, czy strona działa</li>
+            <li>Kopie zapasowe</li>
+            <li>Odpowiadam na pytania</li>
+          </ul>
+        </article>
+      </div>
+      <p class="cenauwaga rv">Poprawki i odnowienia starych stron wyceniam indywidualnie, bo wszystko zależy od tego, co już masz. Osobno dochodzi domena, czyli adres strony, około 60–120 zł rocznie. Hosting przy takich stronach zwykle nic nie kosztuje.</p>
+    </div>
+  </section>
+
+  <section id="jak-pracuje">
+    <div class="wrap split">
+      <div class="sticky rv">
+        <span class="eyebrow">Jak pracuję</span>
+        <h2>Cztery rzeczy, które Ci obiecuję.</h2>
+        <p class="sub">To najczęstsze powody, dla których ludzie żałują współpracy przy stronie. U mnie są załatwione z góry.</p>
+      </div>
+      <div class="promises rv">
+        <div class="promise"><h3>Domena i hosting na Twoje nazwisko</h3><p>Adres strony rejestruję na Ciebie, nie na siebie. To Ty jesteś właścicielem i w każdej chwili możesz zabrać stronę gdzie indziej.</p></div>
+        <div class="promise"><h3>Płacisz po zobaczeniu makiety</h3><p>Najpierw pokazuję projekt, dopiero potem decydujesz. Żadnej zapłaty z góry za coś, czego jeszcze nie widziałeś.</p></div>
+        <div class="promise"><h3>Umowa na jednej stronie</h3><p>Zakres, cena i termin spisane zwykłym językiem, bez drobnego druku. Obie strony wiedzą, na czym stoją.</p></div>
+        <div class="promise"><h3>Stały kontakt</h3><p>Nie znikam po uruchomieniu strony. Odpisuję na wiadomości, a jeśli coś przestanie działać, zajmuję się tym.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="pytania">
     <div class="wrap split">
       <div class="sticky rv">
@@ -211,10 +293,10 @@ footer a:hover{color:var(--text)}
       <div class="rv">
         <details><summary>Czym właściwie jest makieta?</summary><div class="ans">To wstępny projekt Twojej strony: układ, kolory i przykładowe teksty. Widzisz, jak mogłaby wyglądać, zanim powstanie gotowa wersja.</div></details>
         <details><summary>Czy makieta naprawdę jest za darmo?</summary><div class="ans">Tak, całkowicie. Po obejrzeniu sam(a) decydujesz, czy zamawiasz stronę. Jeśli nie, rozchodzimy się bez żadnych kosztów.</div></details>
-        <details><summary>Ile kosztuje gotowa strona?</summary><div class="ans">Cenę ustalamy po rozmowie i po obejrzeniu makiety, zanim cokolwiek zamówisz. Żadna kwota nie pojawia się po fakcie.</div></details>
+        <details><summary>Ile kosztuje gotowa strona?</summary><div class="ans">Strona wizytówka to koszt od 1200 zł, a dla pierwszych klientów mam ofertę startową za 600 zł. Dokładną cenę podaję na rozmowie i potwierdzam przy makiecie, zanim cokolwiek zamówisz. Żadna kwota nie pojawia się później.</div></details>
         <details><summary>Jak długo to trwa?</summary><div class="ans">Makietę przygotowuję zwykle w kilka dni od rozmowy. Czas gotowej strony zależy od jej zakresu i ustalamy go wspólnie.</div></details>
         <details><summary>Czy będę mógł sam zmieniać treści?</summary><div class="ans">To ustalamy na rozmowie. Albo zmiany wprowadzam ja, albo dostajesz prosty panel do edycji tekstów i zdjęć.</div></details>
-        <details><summary>Co z domeną i hostingiem?</summary><div class="ans">Domena to adres strony, a hosting to miejsce, w którym ona stoi. Podpowiem, co wybrać, i pomogę wszystko ustawić.</div></details>
+        <details><summary>Co z domeną i hostingiem?</summary><div class="ans">Domena to adres strony, a hosting to miejsce, w którym ona stoi. Podpowiem, co wybrać, i pomogę wszystko ustawić. Rejestruję je na Twoje dane, żebyś to Ty był właścicielem.</div></details>
       </div>
     </div>
   </section>
