@@ -131,7 +131,8 @@ textarea{min-height:104px;resize:vertical}
 .consent a{color:var(--peach);text-decoration:underline}
 .btn[disabled]{opacity:.55;cursor:wait}
 #status{min-height:1.5em;margin:16px 0 0;font-weight:600}
-#kalendarz{min-height:700px;border-radius:20px;overflow:hidden;background:#fff}
+#kalendarz{min-height:700px;height:700px;min-width:320px;border-radius:20px;overflow:hidden;background:#fff}
+#kalendarz iframe{display:block;width:100%;height:100%;border:0}
 .ph{display:grid;place-items:center;text-align:center;min-height:280px;border:1px dashed var(--line2);border-radius:20px;color:var(--mute);padding:28px;background:none}
 #krok2 h3{font-size:1.5rem;margin-bottom:8px}
 #krok2>p{color:var(--mute);margin:0 0 22px}
@@ -315,6 +316,8 @@ function pokazKalendarz(){
   const js=document.createElement('script');
   js.src='https://assets.calendly.com/assets/external/widget.js';
   js.onload=()=>{
+    // Calendly sam skaluje iframe tylko wtedy, gdy kontener ma jego klasę i podaną wysokość.
+    kal.className='calendly-inline-widget';
     const q=new URLSearchParams({hide_gdpr_banner:'1',name:dane.name||''});
     window.Calendly.initInlineWidget({url:CALENDLY_URL+'?'+q,parentElement:kal});
   };
